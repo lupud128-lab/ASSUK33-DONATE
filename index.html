@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASSUK33 — Поддержать стримера</title>
+<style>
+*{box-sizing:border-box} body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at top,#38205d 0,#151020 48%,#090810 100%);color:#fff;font-family:Arial,sans-serif}
+main{width:min(100%,480px);padding:32px 24px;border:1px solid #65469a;border-radius:26px;background:#171321eF;box-shadow:0 20px 70px #0008;text-align:center}
+.logo{font-size:14px;letter-spacing:5px;color:#c6a6ff} h1{font-size:34px;margin:12px 0 8px} p{color:#c9c2d4;line-height:1.5} .qr{width:210px;height:210px;padding:10px;background:#fff;border-radius:16px;margin:22px auto}
+.address{font-size:12px;overflow-wrap:anywhere;background:#0d0b14;border:1px solid #493568;border-radius:12px;padding:14px;color:#e8dcff}
+button,a.btn{display:block;width:100%;margin-top:14px;padding:15px;border:0;border-radius:12px;background:#9b68ed;color:#fff;font-weight:bold;text-decoration:none;font-size:15px;cursor:pointer}
+a.secondary{background:#30233f} .note{font-size:11px;color:#958ba5;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+<div class="logo">TWITCH CREATOR</div>
+<h1>ASSUK33</h1>
+<p>Спасибо, что поддерживаешь мои стримы 💜</p>
+<h2>Поддержать через TON</h2>
+<img class="qr" src="ton-qr.png" alt="QR-код публичного TON-адреса">
+<div class="address" id="wallet">UQADggI_fOZoaYGAgzMW3fKY0VZBUquu3DVXvuQBcwLQDVaq</div>
+<button onclick="navigator.clipboard.writeText(document.getElementById('wallet').innerText).then(()=>this.innerText='Адрес скопирован!')">Скопировать адрес</button>
+<a class="btn secondary" href="ton://transfer/UQADggI_fOZoaYGAgzMW3fKY0VZBUquu3DVXvuQBcwLQDVaq">Открыть TON Wallet</a>
+<p class="note">Отправляй только TON в сети TON. Перед подтверждением платежа проверь адрес в своём кошельке. Этот сайт показывает адрес и QR-код, но не проверяет поступление платежей автоматически.</p>
+</main>
+</body>
+</html>
