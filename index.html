@@ -3,27 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ASSUK33 — Поддержать стримера</title>
+<meta name="theme-color" content="#100b1c">
+<title>ASSUK33 — поддержать стрим</title>
 <style>
-*{box-sizing:border-box} body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at top,#38205d 0,#151020 48%,#090810 100%);color:#fff;font-family:Arial,sans-serif}
-main{width:min(100%,480px);padding:32px 24px;border:1px solid #65469a;border-radius:26px;background:#171321eF;box-shadow:0 20px 70px #0008;text-align:center}
-.logo{font-size:14px;letter-spacing:5px;color:#c6a6ff} h1{font-size:34px;margin:12px 0 8px} p{color:#c9c2d4;line-height:1.5} .qr{width:210px;height:210px;padding:10px;background:#fff;border-radius:16px;margin:22px auto}
-.address{font-size:12px;overflow-wrap:anywhere;background:#0d0b14;border:1px solid #493568;border-radius:12px;padding:14px;color:#e8dcff}
-button,a.btn{display:block;width:100%;margin-top:14px;padding:15px;border:0;border-radius:12px;background:#9b68ed;color:#fff;font-weight:bold;text-decoration:none;font-size:15px;cursor:pointer}
-a.secondary{background:#30233f} .note{font-size:11px;color:#958ba5;margin-top:22px}
+:root{--bg:#0d0915;--panel:#171022;--panel2:#21152f;--purple:#a66cff;--pink:#ff8bd1;--text:#f7f1ff;--muted:#b9a9ca;--line:#38264b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#382052 0,transparent 36%),radial-gradient(ellipse at 95% 35%,#28153d 0,transparent 34%),var(--bg);color:var(--text);font:16px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}
+.wrap{width:min(1040px,92%);margin:auto;padding:32px 0 56px}
+header{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:34px}
+.logo{font-weight:900;letter-spacing:2px;font-size:19px}.logo span{color:var(--pink)}
+.pill{border:1px solid var(--line);background:#1a1125;color:#d9c7ec;padding:8px 13px;border-radius:99px;font-size:12px}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:center;margin-bottom:26px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.02;letter-spacing:-2px;margin:0 0 14px}
+h1 em{font-style:normal;color:var(--pink)}.lead{color:var(--muted);max-width:550px}
+.catbox{min-height:220px;display:grid;place-items:center;position:relative;background:linear-gradient(145deg,#28183a,#171021);border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.catbox:before,.catbox:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #ffffff0d;border-radius:50%}
+.catbox:after{width:230px;height:230px}
+.cat-img{display:block;width:min(100%,330px);max-height:205px;object-fit:contain;z-index:1;filter:drop-shadow(0 12px 20px #0008)}
+.catlabel{position:absolute;bottom:14px;right:18px;color:#d9c7ec;font-size:12px;letter-spacing:1px}
+.panel{background:linear-gradient(160deg,#1d1429,#130e1c);border:1px solid var(--line);border-radius:22px;padding:22px;margin:18px 0;box-shadow:0 14px 40px #0002}
+h2{font-size:21px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 17px}
+.wallet{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#100b18;border:1px solid var(--line);padding:13px;border-radius:14px}
+.address{flex:1;min-width:220px;overflow-wrap:anywhere;font:12px/1.5 ui-monospace,monospace;color:#e5d6f4}
+button{border:0;border-radius:12px;background:linear-gradient(100deg,var(--purple),var(--pink));color:#170d22;font-weight:800;padding:12px 17px;cursor:pointer}
+button.secondary{background:#2a1c39;color:#f7efff;border:1px solid #50366a}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.meme{border:1px solid var(--line);background:#120d1b;border-radius:15px;padding:13px;min-height:118px;text-align:left;color:var(--text);cursor:pointer;transition:.18s}
+.meme:hover{transform:translateY(-2px);border-color:#9d68d4}
+.meme.selected{border:2px solid var(--pink);background:#2a1938;box-shadow:0 0 0 3px #ff8bd122}
+.meme .preview{height:62px;border-radius:10px;background:linear-gradient(135deg,#39234e,#1d132a);display:grid;place-items:center;font-size:30px;margin-bottom:9px}
+.meme small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:13px;color:#d9c9e8;margin-bottom:7px}
+input,textarea{width:100%;border:1px solid var(--line);background:#100b18;color:var(--text);border-radius:12px;padding:13px;font:inherit;outline:none}
+input:focus,textarea:focus{border-color:var(--purple)}textarea{resize:vertical;min-height:90px}
+.note{color:var(--muted);font-size:12px;margin-top:12px}
+.status{display:none;margin-top:13px;padding:12px;border-radius:12px;background:#241936;border:1px solid #64447e;color:#f0dfff;font-size:13px}
+footer{text-align:center;color:#877796;font-size:12px;margin-top:30px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.catbox{min-height:170px}.grid{grid-template-columns:repeat(2,1fr)}.fields{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
-<main>
-<div class="logo">TWITCH CREATOR</div>
-<h1>ASSUK33</h1>
-<p>Спасибо, что поддерживаешь мои стримы 💜</p>
-<h2>Поддержать через TON</h2>
-<img class="qr" src="ton-qr.png" alt="QR-код публичного TON-адреса">
-<div class="address" id="wallet">UQADggI_fOZoaYGAgzMW3fKY0VZBUquu3DVXvuQBcwLQDVaq</div>
-<button onclick="navigator.clipboard.writeText(document.getElementById('wallet').innerText).then(()=>this.innerText='Адрес скопирован!')">Скопировать адрес</button>
-<a class="btn secondary" href="ton://transfer/UQADggI_fOZoaYGAgzMW3fKY0VZBUquu3DVXvuQBcwLQDVaq">Открыть TON Wallet</a>
-<p class="note">Отправляй только TON в сети TON. Перед подтверждением платежа проверь адрес в своём кошельке. Этот сайт показывает адрес и QR-код, но не проверяет поступление платежей автоматически.</p>
-</main>
-</body>
-</html>
+<div class="wrap">
+<header><div class="logo">ASSUK<span>33</span> / DONATE</div><div class="pill">🐾 КОТ ОСТАЁТСЯ НА МЕСТЕ</div></header>
+<section class="hero">
+  <div><h1>Поддержи стрим.<br><em>Выбери мем.</em></h1>
+  <p class="lead">Спасибо, что заглянул! Поддержи стрим и оставь сообщение — спасибо, что заглянул!</p></div>
+  <div class="catbox"><img class="cat-img" src="cat-assuk33.png" alt="Фирменный кот ASSUK33"><div class="catlabel">ASSUK33 CAT CLUB</div></div>
+</section>
+<section class="panel">
+  <h2>💜 Поддержать стрим</h2><p class="sub">Публичный адрес кошелька TON</p>
+  <div class="wallet"><div class="address" id="wallet">UQADggI_fOZoaYGAgzMW3fKY0VZBUquu3DVXvuQBcwLQDVaq</div><button class="secondary" id="copyWallet">Копировать адрес</button></div>
+  <p class="note">Перед любым переводом проверь адрес и согласуй финансовые операции с родителем или опекуном. Никогда не вводи на этом сайте seed-фразу или приватный ключ.</p>
+</section>
+<section class="panel">
+  <h2>✍️ Сообщение на стрим</h2><p class="sub">Макет формы — пока без отправки и подтверждения оплаты.</p>
+  <div class="fields">
+    <div><label for="nickname">Твоё имя</label><input id="nickname" maxlength="24" placeholder="Например, Viewer123"></div>
+    <div><label for="amount">Сумма (TON)</label><input id="amount" type="number" min="0" step="0.1" placeholder="Например, 1"></div>
+  </div>
+  <div style="margin-top:13px"><label for="message">Сообщение</label><textarea id="message" maxlength="180" placeholder="Напиши что-нибудь для стрима..."></textarea></div>
+  <button id="previewBtn" style="margin-top:14px">Предпросмотр алерта</button>
+  <div class="status" id="status"></div>
+  <p class="note">Сейчас кнопка показывает только предпросмотр в браузере. Для настоящей передачи донатов и сообщений в OBS потребуется отдельный сервер и безопасная проверка платежей. GitHub Pages сам по себе серверную обработку не поддерживает.</p>
+</section>
+<footer>ASSUK33 • Спасибо за поддержку 🐾</footer>
+</div>
+<script>
+document.getElementById('copyWallet').addEventListener('click',async()=>{
+ const b=document.getElementById('copyWallet');
+ try{await navigator.clipboard.writeText(document.getElementById('wallet').textContent.trim());b.textContent='Скопировано ✓'}
+ catch(e){b.textContent='Выдели адрес вручную'}
+ setTimeout(()=>b.textContent='Копировать адрес',1800);
+});
+document.getElementById('previewBtn').addEventListener('click',()=>{
+ const name=document.getElementById('nickname').value.trim()||'Зритель';
+ const amount=document.getElementById('amount').value.trim()||'—';
+ const msg=document.getElementById('message').value.trim()||'Без сообщения';
+ const box=document.getElementById('status');
+ box.style.display='block';
+ box.textContent=`Предпросмотр: ${name} • ${amount} TON • «${msg}». Это только демонстрация, донат не отправлен.`;
+});
+</script>
+</body></html>
