@@ -18,7 +18,7 @@ h1 em{font-style:normal;color:var(--pink)}.lead{color:var(--muted);max-width:550
 .catbox{min-height:220px;display:grid;place-items:center;position:relative;background:linear-gradient(145deg,#28183a,#171021);border:1px solid var(--line);border-radius:28px;overflow:hidden}
 .catbox:before,.catbox:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #ffffff0d;border-radius:50%}
 .catbox:after{width:230px;height:230px}
-.cat-img{display:block;width:min(100%,330px);max-height:205px;object-fit:contain;z-index:1;filter:drop-shadow(0 12px 20px #0008)}
+.cat-img{display:block;width:min(100%,290px);aspect-ratio:1/1;max-height:290px;object-fit:cover;border-radius:50%;z-index:1;filter:drop-shadow(0 12px 20px #0008);background:transparent}
 .catlabel{position:absolute;bottom:14px;right:18px;color:#d9c7ec;font-size:12px;letter-spacing:1px}
 .panel{background:linear-gradient(160deg,#1d1429,#130e1c);border:1px solid var(--line);border-radius:22px;padding:22px;margin:18px 0;box-shadow:0 14px 40px #0002}
 h2{font-size:21px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 17px}
@@ -46,7 +46,7 @@ footer{text-align:center;color:#877796;font-size:12px;margin-top:30px}
 <div class="wrap">
 <header><div class="logo">ASSUK<span>33</span> / DONATE</div><div class="pill">🐾 КОТ ОСТАЁТСЯ НА МЕСТЕ</div></header>
 <section class="hero">
-  <div><h1>Поддержи стрим.<br><em>Выбери мем.</em></h1>
+  <div><h1>Поддержи стрим.<br><em>Оставь сообщение.</em></h1>
   <p class="lead">Спасибо, что заглянул! Поддержи стрим и оставь сообщение — спасибо, что заглянул!</p></div>
   <div class="catbox"><img class="cat-img" src="cat-assuk33.png" alt="Фирменный кот ASSUK33"><div class="catlabel">ASSUK33 CAT CLUB</div></div>
 </section>
